@@ -1,0 +1,408 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الشعبة الهندسية | الروابط الرسمية</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط جوجل العربية الفاخرة (Cairo & Tajawal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- تحميل مكتبة أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen font-cairo bg-slate-50 text-slate-800 dark:bg-[#090d16] dark:text-slate-100 transition-colors duration-500 relative overflow-x-hidden selection:bg-indigo-500 selection:text-white">
+
+    <!-- خلفية هندسية وإضاءات محيطية (Ambient Glows) -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <!-- شبكة هندسية خفيفة -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:28px_28px]"></div>
+        <!-- دوائر إضاءة متوهجة -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-500/20 dark:bg-blue-600/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute top-1/2 -left-24 w-80 h-80 bg-emerald-500/15 dark:bg-emerald-500/15 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 right-1/3 w-96 h-96 bg-indigo-500/20 dark:bg-indigo-600/20 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- الحاوية الرئيسية -->
+    <main class="relative z-10 max-w-xl mx-auto px-4 py-8 sm:py-12 flex flex-col items-center">
+        
+        <!-- شريط الأدوات العلوي (تبديل الوضع الليلي/النهاري + مشاركة الصفحة) -->
+        <div class="w-full flex justify-between items-center mb-6">
+            <button id="sharePageBtn" onclick="sharePage()" class="flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/80 dark:bg-slate-800/70 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:scale-105 active:scale-95 transition-all text-slate-700 dark:text-slate-200">
+                <i class="fa-solid fa-share-nodes text-indigo-500"></i>
+                <span>مشاركة البوابة</span>
+            </button>
+
+            <button id="themeToggle" onclick="toggleTheme()" aria-label="تبديل المظهر" class="w-10 h-10 rounded-full flex items-center justify-center bg-white/80 dark:bg-slate-800/70 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:scale-105 active:scale-95 transition-all text-amber-500 dark:text-indigo-400">
+                <i id="themeIcon" class="fa-solid fa-sun text-lg"></i>
+            </button>
+        </div>
+
+        <!-- قسم الهوية والملف التعريفي (Profile Header) -->
+        <header class="w-full text-center mb-8 flex flex-col items-center">
+            <!-- شعار الشعبة الهندسي -->
+            <div class="relative mb-4 group">
+                <div class="absolute -inset-1 bg-gradient-to-tr from-blue-600 via-indigo-500 to-emerald-400 rounded-3xl blur opacity-60 group-hover:opacity-100 transition duration-500"></div>
+                <div class="relative w-24 h-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center shadow-xl">
+                    <!-- أيقونة هندسية مدمجة SVG -->
+                    <svg class="w-12 h-12 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </div>
+                <!-- شارة التوثيق -->
+                <span class="absolute -bottom-1 -left-1 w-7 h-7 rounded-full bg-blue-500 text-white flex items-center justify-center border-2 border-white dark:border-slate-900 shadow-md" title="الحساب الرسمي">
+                    <i class="fa-solid fa-check text-xs"></i>
+                </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-l from-slate-900 via-indigo-800 to-slate-900 dark:from-white dark:via-indigo-200 dark:to-slate-200 bg-clip-text text-transparent">
+                الشعبة الهندسية — Group C
+            </h1>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 font-tajawal max-w-md leading-relaxed">
+                المنصة الموحدة لجميع القنوات الرسمية، الجداول الدراسية، وكروبات التواصل والمناقشة الطلابية.
+            </p>
+        </header>
+
+        <!-- شريط البحث والتصفية السريعة -->
+        <div class="w-full mb-6">
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    oninput="filterLinks()" 
+                    placeholder="ابحث عن قناة، كروب، أو الجدول..." 
+                    class="w-full pr-11 pl-4 py-3 rounded-2xl bg-white/80 dark:bg-slate-800/60 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/70 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition-all placeholder:text-slate-400"
+                >
+            </div>
+        </div>
+
+        <!-- حاوية الروابط المنظمة -->
+        <div id="linksContainer" class="w-full space-y-6">
+            <!-- سيتم حقن البطاقات عبر JavaScript لضمان نظافة الكود وسهولة التفاعل -->
+        </div>
+
+        <!-- رسالة في حال عدم وجود نتائج بحث -->
+        <div id="emptyState" class="hidden w-full text-center py-10">
+            <i class="fa-regular fa-folder-open text-4xl text-slate-400 mb-3"></i>
+            <p class="text-slate-500 dark:text-slate-400 text-sm">لم يتم العثور على رابط مطابق لبحثك.</p>
+        </div>
+
+        <!-- تذييل الصفحة (Footer) -->
+        <footer class="mt-12 pt-6 border-t border-slate-200/70 dark:border-slate-800/80 w-full text-center">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-tajawal">
+                تم التصميم والتنظيم لخدمة طلبة الشعبة &bull; <span class="font-semibold text-indigo-600 dark:text-indigo-400">Mech Group C</span>
+            </p>
+        </footer>
+    </main>
+
+    <!-- إشعار منبثق (Toast Notification) لنسخ الروابط -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 shadow-2xl border border-slate-700/50 dark:border-slate-200 backdrop-blur-md text-sm font-semibold opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600 text-base"></i>
+        <span id="toastMessage">تم نسخ الرابط بنجاح!</span>
+    </div>
+
+    <script>
+        // مصفوفة الروابط مصنفة بشكل احترافي ومنظم
+        const linkCategories = [
+            {
+                categoryTitle: "المنصة الأساسية والجدول",
+                items: [
+                    {
+                        title: "موقع الشعبة الإلكتروني والجدول",
+                        subtitle: "الجدول الدراسي، المحاضرات، والمصادر العلمية",
+                        url: "https://mh50-p.github.io/ENG/#schedule",
+                        icon: "fa-solid fa-globe",
+                        gradient: "from-indigo-600 to-blue-600",
+                        iconBg: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400",
+                        badge: "مهم",
+                        badgeColor: "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300",
+                        featured: true
+                    }
+                ]
+            },
+            {
+                categoryTitle: "قنوات التبليغات الرسمية",
+                items: [
+                    {
+                        title: "قناة التليجرام للتبليغات",
+                        subtitle: "الإعلانات العاجلة، القرارات، والتبليغات الرسمية",
+                        url: "https://t.me/+DbubnNBT6Cc5NWVi",
+                        icon: "fa-brands fa-telegram",
+                        gradient: "from-sky-500 to-blue-500",
+                        iconBg: "bg-sky-500/15 text-sky-600 dark:text-sky-400",
+                        badge: "Telegram",
+                        badgeColor: "bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300",
+                        featured: false
+                    },
+                    {
+                        title: "قناة الواتساب للتبليغات",
+                        subtitle: "متابعة التبليغات اليومية مباشرة عبر واتساب",
+                        url: "https://chat.whatsapp.com/KmI8hLKzbhQ0YwCypIZrI7?s=sw&p=i&iam=2",
+                        icon: "fa-brands fa-whatsapp",
+                        gradient: "from-emerald-500 to-teal-600",
+                        iconBg: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
+                        badge: "WhatsApp",
+                        badgeColor: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
+                        featured: false
+                    }
+                ]
+            },
+            {
+                categoryTitle: "المواد الدراسية والمناقشة",
+                items: [
+                    {
+                        title: "قناة الواتساب للرسم الهندسي",
+                        subtitle: "اللوحات الهندسية، الواجبات، وشروحات الرسم",
+                        url: "https://chat.whatsapp.com/D2q5DwWwIax6E0Lk3xARAl?s=sh&p=i&iam=2",
+                        icon: "fa-solid fa-compass-drafting",
+                        gradient: "from-amber-500 to-orange-600",
+                        iconBg: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
+                        badge: "مادة دراسية",
+                        badgeColor: "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300",
+                        featured: false
+                    },
+                    {
+                        title: "كروب الواتساب للمناقشة الطلابية",
+                        subtitle: "مساحة الحوار، الاستفسارات، وتبادل المساعدة بين الطلبة",
+                        url: "https://chat.whatsapp.com/L72Eqjhl3Fq83XiAgZ3nq9?s=sw&p=i&iam=2",
+                        icon: "fa-solid fa-comments",
+                        gradient: "from-teal-500 to-emerald-600",
+                        iconBg: "bg-teal-500/15 text-teal-600 dark:text-teal-400",
+                        badge: "مناقشة",
+                        badgeColor: "bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300",
+                        featured: false
+                    }
+                ]
+            },
+            {
+                categoryTitle: "التواصل الاجتماعي",
+                items: [
+                    {
+                        title: "حساب الشعبة على إنستغرام",
+                        subtitle: "يوميات الشعبة، الفعاليات، والأنشطة الطلابية (@mech.group.c)",
+                        url: "https://www.instagram.com/mech.group.c?dmpr=MWJnMXBzZWNjM2t5cA%3D%3D&utm_source=qr",
+                        icon: "fa-brands fa-instagram",
+                        gradient: "from-pink-500 via-rose-500 to-amber-500",
+                        iconBg: "bg-pink-500/15 text-pink-600 dark:text-pink-400",
+                        badge: "Instagram",
+                        badgeColor: "bg-pink-100 text-pink-700 dark:bg-pink-500/20 dark:text-pink-300",
+                        featured: false
+                    }
+                ]
+            }
+        ];
+
+        // دالة عرض الروابط في الصفحة
+        function renderLinks(filterText = "") {
+            const container = document.getElementById("linksContainer");
+            const emptyState = document.getElementById("emptyState");
+            container.innerHTML = "";
+            let totalVisibleItems = 0;
+
+            const query = filterText.trim().toLowerCase();
+
+            linkCategories.forEach(category => {
+                // تصفية العناصر بناءً على نص البحث
+                const filteredItems = category.items.filter(item => 
+                    item.title.toLowerCase().includes(query) || 
+                    item.subtitle.toLowerCase().includes(query) ||
+                    item.badge.toLowerCase().includes(query)
+                );
+
+                if (filteredItems.length === 0) return;
+                totalVisibleItems += filteredItems.length;
+
+                // إنشاء قسم التصنيف
+                const section = document.createElement("section");
+                section.className = "space-y-3";
+
+                // عنوان التصنيف
+                const heading = document.createElement("h2");
+                heading.className = "text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-2 flex items-center gap-2";
+                heading.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> ${category.categoryTitle}`;
+                section.appendChild(heading);
+
+                // قائمة البطاقات داخل التصنيف
+                const list = document.createElement("div");
+                list.className = "space-y-3";
+
+                filteredItems.forEach(item => {
+                    const cardWrapper = document.createElement("div");
+                    
+                    // تمييز البطاقة الرئيسية (موقع الشعبة) بإطار متدرج خفيف
+                    const featuredRing = item.featured 
+                        ? "ring-2 ring-indigo-500/40 dark:ring-indigo-400/30 bg-gradient-to-l from-indigo-50/90 via-white/90 to-white/90 dark:from-indigo-950/40 dark:via-slate-800/70 dark:to-slate-800/70" 
+                        : "bg-white/80 dark:bg-slate-800/60 hover:bg-white dark:hover:bg-slate-800/90";
+
+                    cardWrapper.className = `group relative flex items-center justify-between p-3.5 sm:p-4 rounded-2xl backdrop-blur-md border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 ${featuredRing}`;
+
+                    cardWrapper.innerHTML = `
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 sm:gap-4 flex-1 min-w-0">
+                            <!-- أيقونة المنصة -->
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ${item.iconBg} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
+                                <i class="${item.icon} text-xl sm:text-2xl"></i>
+                            </div>
+                            
+                            <!-- النصوص والوصف -->
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                        ${item.title}
+                                    </h3>
+                                    <span class="text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full ${item.badgeColor}">
+                                        ${item.badge}
+                                    </span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-tajawal truncate mt-1">
+                                    ${item.subtitle}
+                                </p>
+                            </div>
+                        </a>
+
+                        <!-- أزرار التفاعل (نسخ الرابط + فتح) -->
+                        <div class="flex items-center gap-1.5 sm:gap-2 mr-2 shrink-0">
+                            <button 
+                                onclick="copyLink('${item.url}', '${item.title}')" 
+                                title="نسخ الرابط"
+                                aria-label="نسخ رابط ${item.title}"
+                                class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-700/70 active:scale-90 transition-all"
+                            >
+                                <i class="fa-regular fa-copy text-sm sm:text-base"></i>
+                            </button>
+                            <a 
+                                href="${item.url}" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="فتح الرابط"
+                                aria-label="فتح ${item.title}"
+                                class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center bg-slate-100/80 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 group-hover:bg-indigo-600 group-hover:text-white transition-all"
+                            >
+                                <i class="fa-solid fa-arrow-up-left-from-square text-xs sm:text-sm"></i>
+                            </a>
+                        </div>
+                    `;
+                    list.appendChild(cardWrapper);
+                });
+
+                section.appendChild(list);
+                container.appendChild(section);
+            });
+
+            // إظهار أو إخفاء حالة عدم وجود نتائج
+            if (totalVisibleItems === 0) {
+                emptyState.classList.remove("hidden");
+            } else {
+                emptyState.classList.add("hidden");
+            }
+        }
+
+        // دالة البحث الفوري
+        function filterLinks() {
+            const input = document.getElementById("searchInput").value;
+            renderLinks(input);
+        }
+
+        // دالة نسخ الرابط مع إشعار بصري (متوافقة مع جميع المتصفحات والإطارات)
+        function copyLink(url, title) {
+            try {
+                const tempInput = document.createElement("textarea");
+                tempInput.value = url;
+                tempInput.style.position = "fixed";
+                tempInput.style.opacity = "0";
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                showToast(`تم نسخ رابط: ${title}`);
+            } catch (err) {
+                showToast("تعذر نسخ الرابط، يرجى المحاولة يدوياً");
+            }
+        }
+
+        // دالة مشاركة الصفحة بالكامل
+        function sharePage() {
+            const pageUrl = window.location.href;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'بوابة الشعبة الهندسية — Group C',
+                    text: 'جميع روابط قنوات وكروبات الشعبة الهندسية في مكان واحد:',
+                    url: pageUrl
+                }).catch(() => {});
+            } else {
+                copyLink(pageUrl, "صفحة الروابط");
+            }
+        }
+
+        // إظهار الإشعار المنبثق
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const toastMessage = document.getElementById("toastMessage");
+            toastMessage.textContent = message;
+            
+            toast.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+                toast.classList.remove("opacity-100", "translate-y-0");
+            }, 2800);
+        }
+
+        // تبديل الوضع الليلي والنهاري
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById("themeIcon");
+            
+            if (html.classList.contains("dark")) {
+                html.classList.remove("dark");
+                icon.classList.remove("fa-sun");
+                icon.classList.add("fa-moon");
+                localStorage.setItem("theme", "light");
+            } else {
+                html.classList.add("dark");
+                icon.classList.remove("fa-moon");
+                icon.classList.add("fa-sun");
+                localStorage.setItem("theme", "dark");
+            }
+        }
+
+        // تهيئة الصفحة عند التحميل
+        window.addEventListener("DOMContentLoaded", () => {
+            // استعادة تفضيل المظهر المحفوظ
+            const savedTheme = localStorage.getItem("theme");
+            const icon = document.getElementById("themeIcon");
+            if (savedTheme === "light") {
+                document.documentElement.classList.remove("dark");
+                icon.classList.remove("fa-sun");
+                icon.classList.add("fa-moon");
+            }
+            
+            // رسم البطاقات
+            renderLinks();
+        });
+    </script>
+</body>
+</html>
+
+```
